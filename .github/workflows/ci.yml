@@ -1,0 +1,25 @@
+name: ci
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    services:
+      dynamodb:
+        image: amazon/dynamodb-local
+        ports: ["8000:8000"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0               # the branch checks compare with the PR's base branch
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - run: pipx install cfn-lint && pipx install checkov
+      - run: bash .claude/skills/quality-check/scripts/run_checks.sh "origin/${{ github.base_ref }}"
+        env:
+          AWS_ACCESS_KEY_ID: local          # dummy credentials for DynamoDB Local only
+          AWS_SECRET_ACCESS_KEY: local
+          AWS_REGION: ap-southeast-2
+          JobStore__ServiceUrl: http://localhost:8000

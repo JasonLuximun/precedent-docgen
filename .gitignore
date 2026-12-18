@@ -1,0 +1,7 @@
+.env
+.env.local
+.claude/settings.local.json
+CLAUDE.local.md
+bin/
+obj/
+.aws-sam/
