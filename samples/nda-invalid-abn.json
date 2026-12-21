@@ -1,0 +1,6 @@
+{
+  "Matter": { "Reference": "HL-2026-0424" },
+  "Nda": { "Purpose": "Test", "EffectiveDate": "2026-11-16", "ConfidentialityPerpetual": true, "GoverningLaw": "New South Wales, Australia", "Jurisdiction": "the courts of New South Wales" },
+  "Party1": { "Name": "Typo Pty Ltd", "Abn": "91526018158", "SignatoryName": "A", "SignatoryTitle": "B", "NoticeAddress": "C" },
+  "Party2": { "Name": "Acme Analytics Pty Ltd", "Abn": "52083016613", "SignatoryName": "D", "SignatoryTitle": "E", "NoticeAddress": "F" }
+}

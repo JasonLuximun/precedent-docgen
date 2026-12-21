@@ -1,0 +1,16 @@
+{
+  "Firm": { "Name": "Harbourside Legal (sample firm)", "Abn": "60186091390", "Address": "1 Demo Lane, Sydney NSW 2000" },
+  "Client": { "Name": "Acme Analytics Pty Ltd", "Abn": "52083016613", "Salutation": "Tom", "Address": "88 Sample Road, Parramatta NSW 2150", "IsCommercialOrGovernment": true },
+  "Matter": {
+    "Reference": "HL-2026-0423",
+    "Date": "2026-11-16",
+    "Description": "Software licence negotiation",
+    "Scope": "Reviewing and negotiating the enterprise software licence with Bluegum Robotics Pty Ltd.",
+    "ResponsibleSolicitor": "Alex Morgan"
+  },
+  "Costs": {
+    "HourlyRate": 520,
+    "Stages": [ { "Name": "Review and mark-up", "EstimatedFees": 4160 }, { "Name": "Negotiation calls", "EstimatedFees": 2080 } ],
+    "EstimatedDisbursements": 0
+  }
+}

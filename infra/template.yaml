@@ -1,0 +1,96 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Precedent DocGen - legal document automation (API Gateway + Lambda + SQS + S3 + Aurora MySQL)
+
+Parameters:
+  DbConnectionSecret:
+    Type: String
+    Default: precedent/db
+    Description: Secrets Manager secret holding a "connectionString" key for Aurora MySQL
+
+Globals:
+  Function:
+    Runtime: dotnet10
+    Architectures: [arm64]
+    MemorySize: 1024
+    Environment:
+      Variables:
+        Storage__Mode: S3
+        Storage__Bucket: !Ref DocumentsBucket
+        Jobs__Mode: MySql
+        Jobs__ConnectionString: !Sub '{{resolve:secretsmanager:${DbConnectionSecret}:SecretString:connectionString}}'
+
+Resources:
+  DocumentsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      VersioningConfiguration: { Status: Enabled }
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-job-inputs
+            Prefix: jobs/
+            Status: Enabled
+            ExpirationInDays: 90
+
+  JobsDeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      MessageRetentionPeriod: 1209600   # 14 days to inspect and redrive
+
+  JobsQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 180            # 6x the worker timeout, per AWS guidance for SQS-triggered Lambda
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt JobsDeadLetterQueue.Arn
+        maxReceiveCount: 3
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../src/Precedent.Api/
+      Handler: Precedent.Api
+      Timeout: 29
+      Environment:
+        Variables:
+          Queue__Mode: Sqs
+          Queue__QueueUrl: !Ref JobsQueue
+      Policies:
+        - S3CrudPolicy: { BucketName: !Ref DocumentsBucket }
+        - SQSSendMessagePolicy: { QueueName: !GetAtt JobsQueue.QueueName }
+      Events:
+        Api:
+          Type: HttpApi
+          Properties: { Path: '/{proxy+}', Method: ANY }
+
+  WorkerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../src/Precedent.Worker/
+      Handler: Precedent.Worker::Precedent.Worker.Function::FunctionHandler
+      Timeout: 30
+      Policies:
+        - S3CrudPolicy: { BucketName: !Ref DocumentsBucket }
+      Events:
+        Jobs:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt JobsQueue.Arn
+            BatchSize: 5
+            FunctionResponseTypes: [ReportBatchItemFailures]
+
+Outputs:
+  ApiUrl:
+    Value: !Sub 'https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  BucketName:
+    Value: !Ref DocumentsBucket
+  DeadLetterQueueUrl:
+    Value: !Ref JobsDeadLetterQueue

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "mutual-nda-cover-page",
+    "name": "Mutual Non-Disclosure Agreement - Cover Page",
+    "description": "Cover page for the Common Paper Mutual NDA v1.0. The Standard Terms are incorporated by reference, so only the deal-specific variables are generated.",
+    "file": "mutual-nda-cover-page.docx",
+    "enrichers": ["abn"],
+    "source": "Modified from the Common Paper Mutual NDA v1.0 cover page (commonpaper.com/standards/mutual-nda/1.0), CC BY 4.0",
+    "outputFileName": "Mutual NDA - {{Party1.Name}} and {{Party2.Name}}.docx"
+  },
+  {
+    "id": "engagement-letter-costs-disclosure-nsw",
+    "name": "Engagement Letter with Costs Disclosure (NSW)",
+    "description": "Client engagement letter whose costs disclosure section is chosen by the Legal Profession Uniform Law thresholds ($750 / $3,000, excluding GST and disbursements).",
+    "file": "engagement-letter-costs-disclosure-nsw.docx",
+    "enrichers": ["abn", "costs-disclosure"],
+    "source": "Original precedent written for this project; disclosure rules from the Legal Profession Uniform Law (NSW) s 170 and s 174 and the Uniform General Rules 2015 Sch 1",
+    "outputFileName": "Engagement letter - {{Client.Name}} - {{Matter.Reference}}.docx"
+  }
+]

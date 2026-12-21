@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Precedent.Core/Precedent.Core.csproj" />
+    <Project Path="src/Precedent.Infrastructure/Precedent.Infrastructure.csproj" />
+    <Project Path="src/Precedent.Api/Precedent.Api.csproj" />
+    <Project Path="src/Precedent.Worker/Precedent.Worker.csproj" />
+    <Project Path="src/Precedent.Mcp/Precedent.Mcp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Precedent.Tests/Precedent.Tests.csproj" />
+  </Folder>
+</Solution>
