@@ -1,0 +1,26 @@
+{
+  "Matter": { "Reference": "HL-2026-0418" },
+  "Nda": {
+    "Purpose": "Evaluating a possible software licensing arrangement between the parties.",
+    "EffectiveDate": "2026-11-16",
+    "MndaTermYears": 1,
+    "ConfidentialityPerpetual": false,
+    "ConfidentialityYears": 2,
+    "GoverningLaw": "New South Wales, Australia",
+    "Jurisdiction": "the courts of New South Wales and the Federal Court of Australia sitting in Sydney"
+  },
+  "Party1": {
+    "Name": "Bluegum Robotics Pty Ltd",
+    "Abn": "91526018159",
+    "SignatoryName": "Priya Raman",
+    "SignatoryTitle": "Director",
+    "NoticeAddress": "Level 4, 12 Example Street, Sydney NSW 2000"
+  },
+  "Party2": {
+    "Name": "Acme Analytics Pty Ltd",
+    "Abn": "52083016613",
+    "SignatoryName": "Tom Nguyen",
+    "SignatoryTitle": "Chief Executive Officer",
+    "NoticeAddress": "88 Sample Road, Parramatta NSW 2150"
+  }
+}

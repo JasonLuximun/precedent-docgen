@@ -1,0 +1,20 @@
+{
+  "Firm": { "Name": "Harbourside Legal (sample firm)", "Abn": "60186091390", "Address": "1 Demo Lane, Sydney NSW 2000" },
+  "Client": { "Name": "Ms Jane Citizen", "Salutation": "Ms Citizen", "Address": "5 Fictional Avenue, Chatswood NSW 2067", "IsCommercialOrGovernment": false },
+  "Matter": {
+    "Reference": "HL-2026-0421",
+    "Date": "2026-11-16",
+    "Description": "Purchase of 5 Fictional Avenue, Chatswood",
+    "Scope": "Acting for you on the purchase of the property: reviewing the contract, conducting searches, attending to exchange and settlement.",
+    "ResponsibleSolicitor": "Alex Morgan"
+  },
+  "Costs": {
+    "HourlyRate": 450,
+    "Stages": [
+      { "Name": "Contract review and advice", "EstimatedFees": 1800 },
+      { "Name": "Searches and enquiries", "EstimatedFees": 900 },
+      { "Name": "Exchange and settlement", "EstimatedFees": 1650 }
+    ],
+    "EstimatedDisbursements": 620.50
+  }
+}

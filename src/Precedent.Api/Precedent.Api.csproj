@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>Precedent.Api</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Precedent.Infrastructure\Precedent.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- No-op locally; lets the same app run behind API Gateway HTTP API on Lambda -->
+    <PackageReference Include="Amazon.Lambda.AspNetCoreServer.Hosting" Version="1.*" />
+  </ItemGroup>
+</Project>

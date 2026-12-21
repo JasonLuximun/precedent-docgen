@@ -46,7 +46,30 @@ dotnet test Precedent.slnx
 
 The test run should report 95 passed.
 
-<!-- J: add the command that runs the API locally, and one example request, before publishing. -->
+Run the API locally (no AWS account needed). It uses the file system, an in-process queue and an in-memory job store by default:
+
+```bash
+dotnet run --project src/Precedent.Api        # http://localhost:5080
+curl -s localhost:5080/api/v1/templates
+```
+
+## Layout
+
+```
+src/Precedent.Core            engine, rules, generation service, job processor (only dependency: Open XML SDK)
+src/Precedent.Infrastructure  S3, SQS, MySQL job store, Microsoft Graph, Gmail, retry handler
+src/Precedent.Api             ASP.NET Core minimal API
+src/Precedent.Worker          SQS-triggered Lambda with partial batch failure reporting
+src/Precedent.Mcp             MCP server (JSON-RPC over stdio)
+tests/Precedent.Tests         xUnit tests
+templates/                    .docx precedents and catalog.json
+tools/reference_engine.py     independent Python implementation of the engine, used as a test oracle
+db/schema.sql                 MySQL schema
+infra/template.yaml           AWS SAM stack
+skills/precedent-author       Claude skill for turning a firm's precedent into a template
+```
+
+Generated documents are drafts for a lawyer to review. This is a software demonstration, not legal advice.
 
 ## Testing
 

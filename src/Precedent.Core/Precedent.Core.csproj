@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Precedent.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Open XML SDK: free, MIT-licensed alternative to Aspose.Words for server-side .docx manipulation -->
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.*" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.*" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Precedent.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,19 @@
+{
+  "Firm": { "Name": "Harbourside Legal (sample firm)", "Abn": "60186091390", "Address": "1 Demo Lane, Sydney NSW 2000" },
+  "Client": { "Name": "Mr Sam Example", "Salutation": "Mr Example", "Address": "9 Placeholder Street, Ryde NSW 2112", "IsCommercialOrGovernment": false },
+  "Matter": {
+    "Reference": "HL-2026-0422",
+    "Date": "2026-11-16",
+    "Description": "Preparation of a simple will",
+    "Scope": "Taking your instructions, preparing a will and attending to its signing.",
+    "ResponsibleSolicitor": "Alex Morgan"
+  },
+  "Costs": {
+    "HourlyRate": 450,
+    "Stages": [
+      { "Name": "Instructions and drafting", "EstimatedFees": 1350 },
+      { "Name": "Signing appointment", "EstimatedFees": 450 }
+    ],
+    "EstimatedDisbursements": 0
+  }
+}
