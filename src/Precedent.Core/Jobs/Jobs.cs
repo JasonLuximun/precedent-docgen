@@ -46,9 +46,18 @@ public sealed class GenerationJob
 
     public GenerationJob Snapshot() => new()
     {
-        Id = Id, TemplateId = TemplateId, InputKey = InputKey, Delivery = Delivery, Status = Status,
-        Attempts = Attempts, OutputKey = OutputKey, OutputFileName = OutputFileName,
-        Errors = [.. Errors], Deliveries = [.. Deliveries], CreatedAt = CreatedAt, UpdatedAt = UpdatedAt,
+        Id = Id,
+        TemplateId = TemplateId,
+        InputKey = InputKey,
+        Delivery = Delivery,
+        Status = Status,
+        Attempts = Attempts,
+        OutputKey = OutputKey,
+        OutputFileName = OutputFileName,
+        Errors = [.. Errors],
+        Deliveries = [.. Deliveries],
+        CreatedAt = CreatedAt,
+        UpdatedAt = UpdatedAt,
     };
 }
 

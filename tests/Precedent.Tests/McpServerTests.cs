@@ -72,7 +72,9 @@ public class McpServerTests : IDisposable
         var matter = File.ReadAllText(Path.Combine(Repo.Root, "samples", "nda-bluegum-acme.json"));
         var request = new JsonObject
         {
-            ["jsonrpc"] = "2.0", ["id"] = 4, ["method"] = "tools/call",
+            ["jsonrpc"] = "2.0",
+            ["id"] = 4,
+            ["method"] = "tools/call",
             ["params"] = new JsonObject
             {
                 ["name"] = "generate_document",
@@ -93,7 +95,9 @@ public class McpServerTests : IDisposable
         var matter = File.ReadAllText(Path.Combine(Repo.Root, "samples", "nda-invalid-abn.json"));
         var request = new JsonObject
         {
-            ["jsonrpc"] = "2.0", ["id"] = 5, ["method"] = "tools/call",
+            ["jsonrpc"] = "2.0",
+            ["id"] = 5,
+            ["method"] = "tools/call",
             ["params"] = new JsonObject
             {
                 ["name"] = "generate_document",
